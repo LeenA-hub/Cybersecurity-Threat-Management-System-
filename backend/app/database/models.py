@@ -1,7 +1,10 @@
 
-from sqlalchemy import Column, Integer, String, Float, DateTime, Text, ForeignKey
+from sqlalchemy import (
+    Column, Integer, String, Float,
+    DateTime, Text, ForeignKey
+)
 from sqlalchemy.sql import func
-from app.database import models
+
 from app.database.connection import Base
 
 
@@ -12,7 +15,6 @@ class SecurityEvent(Base):
 
     source_ip = Column(String(45), nullable=True)
     destination_ip = Column(String(45), nullable=True)
-
 
     event_type = Column(String(100), nullable=False)
     protocol = Column(String(20), nullable=True)
@@ -53,4 +55,3 @@ class SecurityIncident(Base):
         DateTime(timezone=True),
         server_default=func.now()
     )
-
